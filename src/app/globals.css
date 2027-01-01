@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Anek Gujarati Variable", system-ui, sans-serif;
+  --color-card: #e6ebeb;
+  --color-ink: #0c2a31;
+  --color-muted: #4a5e65;
+  --color-line: #c9d4d5;
+  --color-mist: #f1f5f5;
+  --color-teal: #0d4f5c;
+  --color-teal-deep: #08343d;
+  --color-marigold: #f5b324;
+  /* Kept for dates and the unread count, like the coloured ink on a wall calendar. */
+  --color-rani: #b3175c;
+  --color-good: #17633a;
+  --color-good-soft: #d8eee0;
+  --color-bad: #a8281e;
+  --color-bad-soft: #fbe9e7;
+}
+
+@layer base {
+  /* Keeps focused controls clear of the bars at the bottom of small screens. */
+  html { @apply scroll-pb-72 lg:scroll-pb-4; }
+  /* No stretching past the ends, which would pull the sidebar off the edge. Phones keep pull-to-refresh. */
+  html { @apply lg:overscroll-y-none; }
+  /* The association wants no scroll bars. Wheel, touch and keyboard still scroll. */
+  html { scrollbar-width: none; }
+  body { @apply bg-card text-ink font-sans text-[1.0625rem] leading-relaxed; }
+  h1 { @apply text-4xl font-extrabold leading-[1.05] text-balance; font-stretch: 85%; }
+  h2 { @apply text-[1.375rem] font-bold leading-snug; font-stretch: 92%; }
+  /* Gujarati vowel signs need more room above and below the line. */
+  h1:lang(gu) { @apply leading-[1.25]; }
+  h1, h2, p, li, strong { overflow-wrap: anywhere; }
+  a { @apply text-teal underline underline-offset-4; }
+  summary { @apply rounded; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-marigold; }
+}
+
+@layer components {
+  .panel { @apply rounded-xl bg-white p-5 sm:p-7; }
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-teal
+      bg-teal px-5 py-2 text-center font-semibold text-white no-underline [overflow-wrap:normal] hover:bg-teal-deep
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-quiet { @apply border-[#8ba0a4] bg-white text-teal hover:border-teal hover:bg-mist; }
+  .btn-danger { @apply border-bad bg-white text-bad hover:bg-bad hover:text-white; }
+  .input {
+    @apply min-h-12 w-full min-w-0 rounded-lg border border-[#7f9297] bg-white px-3 py-2 text-ink hover:border-teal
+      aria-invalid:border-bad aria-invalid:bg-bad-soft;
+  }
+  input[type="date"].input { @apply max-sm:px-2; }
+  select.input {
+    @apply appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230d4f5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 0.9rem center;
+    background-size: 0.75rem;
+  }
+  .choice {
+    @apply flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-white px-3 py-1.5 hover:border-teal
+      has-checked:border-teal has-checked:bg-[#e0eeef] has-checked:font-semibold has-focus-visible:outline-3 has-focus-visible:outline-marigold;
+  }
+  .choice input { @apply size-4.5 shrink-0 accent-teal outline-none; }
+  .hint { @apply text-[0.9375rem] text-muted; }
+  .error { @apply text-[0.9375rem] font-medium text-bad; }
+  .tag { @apply inline-block rounded px-2 py-0.5 text-[0.9375rem] leading-snug font-semibold; }
+
+  /* One day in the month view. */
+  .day {
+    @apply grid min-h-13 w-full place-content-center rounded-lg bg-[#e6eeee] text-center leading-none sm:min-h-16;
+    border: 2px solid transparent;
+    &[data-sunday] { @apply text-rani; }
+    &[data-status="available"] { @apply bg-good-soft text-good; }
+    &[data-status="booked"] { @apply bg-ink text-white; }
+    &[data-today] { @apply border-rani; }
+    &[aria-pressed="true"] { @apply border-ink bg-marigold text-ink; }
+    &:disabled { @apply bg-transparent text-[#6b7a7f]; }
+  }
+  button.day:enabled { @apply cursor-pointer hover:border-teal; }
+
+  /* A page of a tear-off wall calendar. Everything scales with its font size. */
+  .leaf { @apply grid grid-rows-[auto_1fr_auto] bg-white text-center leading-none text-ink; }
+  .leaf-month { @apply bg-rani font-semibold text-white; padding: 0.45em 0.3em 0.4em; font-size: 0.85em; line-height: 1.2; font-stretch: 78%; }
+  .leaf-number { @apply self-center font-extrabold tabular-nums; padding-top: 0.12em; font-size: 3.6em; line-height: 0.95; font-stretch: 75%; }
+  .leaf-weekday { @apply font-semibold; padding: 0.1em 0.3em 0.7em; font-size: 0.9em; line-height: 1.2; }
+  .leaf[data-sunday] .leaf-number, .leaf[data-sunday] .leaf-weekday { @apply text-rani; }
+}
